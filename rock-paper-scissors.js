@@ -87,21 +87,19 @@ function playGame() {
     let humanScore = 0;
     let computerScore = 0;
 
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        let roundWinner = playRound(humanSelection, computerSelection);
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    let roundWinner = playRound(humanSelection, computerSelection);
     
-        if (roundWinner == 1) { 
-            humanScore++; 
-        }
-    
-        else if (roundWinner == 2) {
-            computerScore++;
-        }
-
-        console.log("Human: " + humanScore + ", Computer: " + computerScore);
+    if (roundWinner == 1) { 
+        humanScore++; 
     }
+    
+    else if (roundWinner == 2) {
+        computerScore++;
+    }
+
+    console.log("Human: " + humanScore + ", Computer: " + computerScore);
     
     if (computerScore > humanScore) {
         console.log("The computer wins the trophy!");
