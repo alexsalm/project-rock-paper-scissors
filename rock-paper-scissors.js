@@ -11,7 +11,7 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    let humanInput = prompt('Enter your shape:');
+    // let humanInput = prompt('Enter your shape:');
     if (humanInput.toLowerCase() === 'rock') {
         return 'rock';
     } else if (humanInput.toLowerCase() === 'paper') {
@@ -20,7 +20,6 @@ function getHumanChoice() {
         return 'scissors';
     }
 }
-
 
 function playRound(humanChoice, computerChoice) {
     let winner;
@@ -83,33 +82,47 @@ function playRound(humanChoice, computerChoice) {
     
 }
 
-function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
+let humanScore = 0;
+let computerScore = 0;
 
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-    let roundWinner = playRound(humanSelection, computerSelection);
-    
-    if (roundWinner == 1) { 
-        humanScore++; 
-    }
-    
-    else if (roundWinner == 2) {
-        computerScore++;
-    }
+const rockButton = document.querySelector('#rock');
+const paperButton = document.querySelector('#paper');
+const scissorsButton = document.querySelector('#scissors');
 
-    console.log("Human: " + humanScore + ", Computer: " + computerScore);
+rockButton.addEventListener('click', function(event) {
+    event.preventDefault();
+    alert('Rock button was clicked');
+});
+
+paperButton.addEventListener('click', function(event) {
+    event.preventDefault();
+    alert('Paper button was clicked');
+});
+
+scissorsButton.addEventListener('click', function(event) {
+    event.preventDefault();
+    alert('Scissors button was clicked');
+});
+
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+// let roundWinner = playRound(humanSelection, computerSelection);
+
+if (roundWinner == 1) { 
+    humanScore++; 
+}
     
-    if (computerScore > humanScore) {
-        console.log("The computer wins the trophy!");
-    }
-    
-    else if (computerScore < humanScore) {
-        console.log("The human wins the trophy!");
-    }
+else if (roundWinner == 2) {
+    computerScore++;
 }
 
-let gameIntro = prompt('Get ready to play \'Rock, Paper, Scissors\' with a computer! The game will last a total of 5 rounds. A winner will be chosen at the end of the fifth round. Press RETURN, ENTER, or hit the OK button to play.');
-
-playGame();
+console.log("Human: " + humanScore + ", Computer: " + computerScore);
+    
+if (computerScore > humanScore) {
+    console.log("The computer wins the trophy!");
+}
+    
+else if (computerScore < humanScore) {
+    console.log("The human wins the trophy!");
+}
