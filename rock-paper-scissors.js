@@ -44,7 +44,6 @@ const scissorsButton = document.querySelector('#scissors');
 
 rockButton.addEventListener('click', function(event) {
     event.preventDefault();
-    // console.log('rock button was clicked');
 
      function getComputerChoice() {
         let choice = (Math.floor((Math.random() * 3)));
@@ -63,7 +62,6 @@ rockButton.addEventListener('click', function(event) {
 
 paperButton.addEventListener('click', function(event) {
     event.preventDefault();
-    // console.log('paper button was clicked');
 
       function getComputerChoice() {
         let choice = (Math.floor((Math.random() * 3)));
@@ -82,7 +80,6 @@ paperButton.addEventListener('click', function(event) {
 
 scissorsButton.addEventListener('click', function(event) {
     event.preventDefault();
-    // console.log('scissors button clicked');
 
       function getComputerChoice() {
         let choice = (Math.floor((Math.random() * 3)));
