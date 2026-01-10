@@ -1,89 +1,48 @@
-function getComputerChoice() {
-    let choice = (Math.floor((Math.random() * 3)));
-
-    if (choice == 0) {
-        return 'rock';
-    } else if (choice == 1) {
-        return 'paper';
-    } else {
-        return 'scissors';
-    }
-}
-
-function getHumanChoice() {
-    // let humanInput = prompt('Enter your shape:');
-    if (humanInput.toLowerCase() === 'rock') {
-        return 'rock';
-    } else if (humanInput.toLowerCase() === 'paper') {
-        return 'paper';
-    } else if (humanInput.toLowerCase() === 'scissors'){
-        return 'scissors';
-    }
-}
-
 function playRound(humanChoice, computerChoice) {
-    let winner;
+    const results = document.querySelector('#results');
+    const humanChoiceRock = document.createElement('div');
+    const humanChoicePaper = document.createElement('div');
+    const humanChoiceScissors = document.createElement('div');
+    const computerChoiceRock = document.createElement('div');
+    const computerChoicePaper = document.createElement('div');
+    const computerChoiceScissors = document.createElement('div');
 
-    console.log('Computer: ', computerChoice);
-    console.log('Human: ', humanChoice);
-
-    if (computerChoice == 'rock' && humanChoice == 'paper') {
-        console.log('You win! Paper beats rock!');
-        winner = 'human';
-    }
-
-    else if (computerChoice == 'rock' && humanChoice == 'rock') {
-        console.log('Its a tie!');
-    }
-
-    else if (computerChoice == 'rock' && humanChoice == 'scissors') {
-        console.log('You lose! Rock beats scissors.');
-        winner = 'computer';
+    if (humanChoice.toLowerCase() == 'rock') {
+        console.log('You chose rock');
+        humanChoiceRock.textContent = 'You chose rock';
+        results.appendChild(humanChoiceRock);
     }
 
-    else if (computerChoice == 'paper' && humanChoice == 'paper') {
-        console.log('Its a tie!');
+    if (humanChoice.toLowerCase() == 'paper') {
+        console.log('You chose paper');
+        humanChoicePaper.textContent = 'You chose paper';
+        results.appendChild(humanChoicePaper);
     }
 
-    else if (computerChoice == 'paper' && humanChoice == 'rock') {
-        console.log('You lose! Paper beats rock.');
-        winner = 'computer';
+    if (humanChoice.toLowerCase() == 'scissors') {
+        console.log('You chose scissors');
+        humanChoiceScissors.textContent = 'You chose scissors';
+        results.appendChild(humanChoiceScissors);
     }
 
-    else if (computerChoice == 'paper' && humanChoice == 'scissors') {
-        console.log('You win! Scissors beats paper!');
-        winner = 'human';
-    }
-    
-    else if (computerChoice == 'scissors' && humanChoice == 'paper') {
-        console.log('You lose! Scissors beats paper.');
-        winner = 'computer';
+    if (computerChoice == 'rock') {
+        console.log('Computer chose rock');
+        computerChoiceRock.textContent = 'Computer chose rock';
+        results.appendChild(computerChoiceRock);
     }
 
-    else if (computerChoice == 'scissors' && humanChoice == 'rock') {
-        console.log('You win! Rock beats scissors.');
-        winner = 'human';
+    if (computerChoice == 'paper') {
+        console.log('Computer chose paper');
+        computerChoicePaper.textContent = 'Computer chose paper';
+        results.appendChild(computerChoicePaper);
     }
 
-    else if (computerChoice == 'scissors' && humanChoice == 'scissors') {
-        console.log('Its a tie!');
+    if (computerChoice == 'scissors') {
+        console.log('Computer chose scissors');
+        computerChoiceScissors.textContent = 'Computer chose scissors';
+        results.appendChild(computerChoiceScissors);
     }
-
-    else {
-        console.log('Something went wrong.');
-    }
-
-    if (winner == 'human') {
-       return 1; 
-    }
-    else if (winner == 'computer') {
-        return 2;
-    }
-    
 }
-
-let humanScore = 0;
-let computerScore = 0;
 
 const rockButton = document.querySelector('#rock');
 const paperButton = document.querySelector('#paper');
@@ -91,38 +50,57 @@ const scissorsButton = document.querySelector('#scissors');
 
 rockButton.addEventListener('click', function(event) {
     event.preventDefault();
-    alert('Rock button was clicked');
+    // console.log('rock button was clicked');
+
+     function getComputerChoice() {
+        let choice = (Math.floor((Math.random() * 3)));
+
+        if (choice == 0) {
+            return 'rock';
+        } else if (choice == 1) {
+            return 'paper';
+        } else {
+            return 'scissors';
+        }
+    }
+    let computerMove = getComputerChoice();
+    playRound('rock', computerMove);
 });
 
 paperButton.addEventListener('click', function(event) {
     event.preventDefault();
-    alert('Paper button was clicked');
+    // console.log('paper button was clicked');
+
+      function getComputerChoice() {
+        let choice = (Math.floor((Math.random() * 3)));
+
+        if (choice == 0) {
+            return 'rock';
+        } else if (choice == 1) {
+            return 'paper';
+        } else {
+            return 'scissors';
+        }
+    }
+    let computerMove = getComputerChoice();
+    playRound('paper', computerMove);
 });
 
 scissorsButton.addEventListener('click', function(event) {
     event.preventDefault();
-    alert('Scissors button was clicked');
+    // console.log('scissors button clicked');
+
+      function getComputerChoice() {
+        let choice = (Math.floor((Math.random() * 3)));
+
+        if (choice == 0) {
+            return 'rock';
+        } else if (choice == 1) {
+            return 'paper';
+        } else {
+            return 'scissors';
+        }
+    }
+    let computerMove = getComputerChoice();
+    playRound('scissors', computerMove);
 });
-
-
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-// let roundWinner = playRound(humanSelection, computerSelection);
-
-if (roundWinner == 1) { 
-    humanScore++; 
-}
-    
-else if (roundWinner == 2) {
-    computerScore++;
-}
-
-console.log("Human: " + humanScore + ", Computer: " + computerScore);
-    
-if (computerScore > humanScore) {
-    console.log("The computer wins the trophy!");
-}
-    
-else if (computerScore < humanScore) {
-    console.log("The human wins the trophy!");
-}
