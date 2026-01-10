@@ -8,37 +8,31 @@ function playRound(humanChoice, computerChoice) {
     const computerChoiceScissors = document.createElement('div');
 
     if (humanChoice.toLowerCase() == 'rock') {
-        console.log('You chose rock');
         humanChoiceRock.textContent = 'You chose rock';
         results.appendChild(humanChoiceRock);
     }
 
     if (humanChoice.toLowerCase() == 'paper') {
-        console.log('You chose paper');
         humanChoicePaper.textContent = 'You chose paper';
         results.appendChild(humanChoicePaper);
     }
 
     if (humanChoice.toLowerCase() == 'scissors') {
-        console.log('You chose scissors');
         humanChoiceScissors.textContent = 'You chose scissors';
         results.appendChild(humanChoiceScissors);
     }
 
     if (computerChoice == 'rock') {
-        console.log('Computer chose rock');
         computerChoiceRock.textContent = 'Computer chose rock';
         results.appendChild(computerChoiceRock);
     }
 
     if (computerChoice == 'paper') {
-        console.log('Computer chose paper');
         computerChoicePaper.textContent = 'Computer chose paper';
         results.appendChild(computerChoicePaper);
     }
 
     if (computerChoice == 'scissors') {
-        console.log('Computer chose scissors');
         computerChoiceScissors.textContent = 'Computer chose scissors';
         results.appendChild(computerChoiceScissors);
     }
