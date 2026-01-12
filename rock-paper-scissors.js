@@ -6,6 +6,10 @@ function playRound(humanChoice, computerChoice) {
     const computerChoiceRock = document.createElement('div');
     const computerChoicePaper = document.createElement('div');
     const computerChoiceScissors = document.createElement('div');
+    let humanScore = 0;
+    let computerScore = 0;
+    let humanScoreOutput = document.createElement('div');
+    let computerScoreOutput = document.createElement('div');
 
     if (humanChoice.toLowerCase() == 'rock') {
         humanChoiceRock.textContent = 'You chose rock';
@@ -36,7 +40,76 @@ function playRound(humanChoice, computerChoice) {
         computerChoiceScissors.textContent = 'Computer chose scissors';
         results.appendChild(computerChoiceScissors);
     }
-}
+
+    if (humanChoice.toLowerCase() == 'rock' && computerChoice == 'rock') {
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'rock' && computerChoice == 'paper') {
+        computerScore++;
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'rock' && computerChoice == 'scissors') {
+        humanScore++;
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'paper' && computerChoice == 'rock') {
+        humanScore++;
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+    
+    if (humanChoice.toLowerCase() == 'paper' && computerChoice == 'paper') {
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'paper' && computerChoice == 'scissors') {
+        computerScore++;
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'scissors' && computerChoice == 'rock') {
+        computerScore++;
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'scissors' && computerChoice == 'paper') {
+        humanScore++;
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+
+    if (humanChoice.toLowerCase() == 'scissors' && computerChoice == 'scissors') {
+        humanScoreOutput.textContent = `Human score is ${humanScore}`;
+        computerScoreOutput.textContent = `Computer score is ${computerScore}`;
+        results.appendChild(humanScoreOutput);
+        results.appendChild(computerScoreOutput);
+    }
+};
 
 const rockButton = document.querySelector('#rock');
 const paperButton = document.querySelector('#paper');
